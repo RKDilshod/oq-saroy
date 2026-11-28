@@ -1,0 +1,49 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0f1b35;
+  --color-ivory: #faf6ee;
+  --color-gold: #c9a96e;
+  --color-gold-light: #e2c991;
+  --color-gold-dark: #9c7d3f;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Montserrat", system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-sans); font-weight: 300; background: var(--color-navy); -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-weight: 500; }
+
+/* rasm o'rniga chiqadigan nafis belgi */
+.placeholder {
+  background:
+    radial-gradient(circle at 30% 20%, rgba(201,169,110,.18), transparent 55%),
+    linear-gradient(135deg, #16254a, #0f1b35);
+  border: 1px solid rgba(201,169,110,.25);
+}
+
+/* scroll reveal */
+.reveal { opacity: 0; transform: translateY(32px); transition: opacity .9s ease, transform .9s ease; }
+.reveal.in { opacity: 1; transform: none; }
+
+/* hero */
+.hero-in { opacity: 0; animation: heroIn 1s ease forwards; }
+@keyframes heroIn { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+.hero-img { animation: kenburns 24s ease-in-out infinite alternate; }
+@keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.08); } }
+
+/* loader */
+.loader-bar { width: 0; animation: load 1.3s ease forwards; }
+@keyframes load { to { width: 100%; } }
+
+/* nav link underline */
+.link-underline { position: relative; }
+.link-underline::after { content: ""; position: absolute; left: 0; bottom: -4px; height: 1px; width: 0; background: var(--color-gold); transition: width .3s; }
+.link-underline:hover::after { width: 100%; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal, .hero-in { opacity: 1; transform: none; animation: none; transition: none; }
+  .hero-img, .loader-bar { animation: none; }
+}
